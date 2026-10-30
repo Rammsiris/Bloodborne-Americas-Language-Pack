@@ -18,9 +18,9 @@
 </p>
 
 > [!TIP]
-> **New in v1.2:** ready for **BBPort 1.9.4** by Supermedo, with BBPort's own menu texts ("Quit to Desktop", "Rebirth"). The same installer detects BBLauncher or BBPort by itself.
+> **New in v1.3:** ready for **BBPort 1.9.5 and 1.9.6** by Supermedo, with its new PC Settings in Latin American Spanish. After each BBPort update, start the game once and run the installer again.
 >
-> **Nuevo en la v1.2:** listo para el **BBPort 1.9.4** de Supermedo, con los textos de menú del propio BBPort ("Salir al escritorio", "Rebirth"). El mismo instalador detecta solo BBLauncher o BBPort.
+> **Nuevo en la v1.3:** listo para el **BBPort 1.9.5 y 1.9.6** de Supermedo, con sus nuevas opciones de PC en español latino. Después de cada actualización de BBPort, abre el juego una vez y vuelve a correr el instalador.
 
 <p align="center">
   <img src="media/showcase.jpg" alt="The game's Language menu set to Latin American Spanish, Brazilian Portuguese and US English, and a message from the online server in Latin American Spanish" width="100%">
@@ -55,12 +55,12 @@ The European GOTY already has the languages of the Americas, but its Language me
 - 🖥️ **Also on BBPort by Supermedo:** there it adds the Latin American Spanish text. BBPort already has Brazilian Portuguese and the Latin American voices.
 - 📦 **No game files in the download:** the installer builds the mod from your own copy, and your game folder is never modified.
 
-**Requirements:** Windows 10/11 · Bloodborne GOTY EU (CUSA03173) v1.09 dumped from your own copy, as a folder (not .zar) · shadPS4 + BBLauncher, or [BBPort by Supermedo](https://github.com/Supermedo/bloodborne_pc) 1.9.2 to 1.9.4 (official build)
+**Requirements:** Windows 10/11 · Bloodborne GOTY EU (CUSA03173) v1.09 dumped from your own copy, as a folder (not .zar) · shadPS4 + BBLauncher, or [BBPort by Supermedo](https://github.com/Supermedo/bloodborne_pc) 1.9.2 or newer (official build)
 
 ### Install with BBLauncher (shadPS4)
 
 1. Click **Download** above and extract the zip.
-2. Drag the **Americas Language Pack v1.2** folder into your BBLauncher folder (the one with BB_Launcher.exe), not into Mods.
+2. Drag the **Americas Language Pack v1.3** folder into your BBLauncher folder (the one with BB_Launcher.exe), not into Mods.
 3. Open it and double-click **INSTALL - Americas Language Pack.bat** (keep the .ps1 next to it). Wait until it says **DONE** (or LISTO).
 4. BBLauncher > Mod Manager > Inactive Mods > **Americas Language Pack** > Activate Mod.
 5. In the game: OPTIONS > System > Language > pick your language in Text and in Voice.
@@ -71,11 +71,11 @@ The European GOTY already has the languages of the Americas, but its Language me
 ### Install with BBPort (Supermedo)
 
 1. Click **Download** above and extract the zip.
-2. Drag the **Americas Language Pack v1.2** folder into your BBPort folder (the one with Bloodborne.exe), not into mods.
+2. Drag the **Americas Language Pack v1.3** folder into your BBPort folder (the one with Bloodborne.exe), not into mods.
 3. Open it and double-click **INSTALL - Americas Language Pack.bat**. It finds your game and puts the mod in BBPort's mods folder. Wait until it says **DONE** (or LISTO).
 4. BBPort > Gameplay > Text language: **Spanish** (now Latin American) · Voice language: **Español (América)**.
 
-Each time you update BBPort: start the game once, close it and run the installer again.
+Keep the installer folder. Each time you update BBPort: start the game once, close it and run the installer again. If you don't, menu entries can show just a number, like (119001).
 
 <details>
 <summary><b>Uninstall</b></summary>
@@ -99,8 +99,8 @@ Step by step in README.txt, section 9.
 - US English is text only: for Voice keep English (United Kingdom), it's the same dub.
 - "Default" doesn't pick the new languages: choose them yourself in Text and Voice.
 - It also fixes small mistakes in the official language names ("Pulir" instead of "Polaco" and "German" instead of "Alemán" in Latin American Spanish, and "Brasil" in English).
-- **On BBPort:** Spanish (Latin America) takes the place of Spanish (Spain), text only. Untick the mod to get Spain's Spanish back. The texts BBPort adds to the menu ("Quit to Desktop", "Rebirth") are taken from BBPort itself: after updating BBPort or changing those options, start the game once and run the installer again.
-- Made for Supermedo's official BBPort (1.9.2 to 1.9.4), the one on his GitHub. Other forks, ports and builds from other sites aren't supported.
+- **On BBPort:** Spanish (Latin America) takes the place of Spanish (Spain), text only. Untick the mod to get Spain's Spanish back. The texts BBPort adds to the menu ("Quit to Desktop", "Rebirth", PC Settings) are taken from BBPort itself, with its PC Settings in Latin American Spanish: after updating BBPort or turning on those options, start the game once and run the installer again.
+- Made for Supermedo's official BBPort (1.9.2 or newer, tested up to 1.9.6), the one on his GitHub. Other forks, ports and builds from other sites aren't supported.
 - Using shadPS4 and BBPort with the same game folder? BBPort also loads BBLauncher's active mods, so deactivate the pack in BBLauncher before playing on BBPort.
 
 </details>
@@ -128,12 +128,12 @@ La GOTY europea ya trae los idiomas de América, pero su menú Idioma solo muest
 - 🖥️ **También en el BBPort de Supermedo:** ahí agrega el texto en español latino. BBPort ya trae el portugués de Brasil y las voces latinas.
 - 📦 **La descarga no trae archivos del juego:** el instalador crea el mod a partir de tu propia copia, y la carpeta de tu juego nunca se modifica.
 
-**Requisitos:** Windows 10/11 · Bloodborne GOTY EU (CUSA03173) v1.09 dumpeado de tu propia copia, como carpeta (no .zar) · shadPS4 + BBLauncher, o [BBPort de Supermedo](https://github.com/Supermedo/bloodborne_pc) de la 1.9.2 a la 1.9.4 (el oficial)
+**Requisitos:** Windows 10/11 · Bloodborne GOTY EU (CUSA03173) v1.09 dumpeado de tu propia copia, como carpeta (no .zar) · shadPS4 + BBLauncher, o [BBPort de Supermedo](https://github.com/Supermedo/bloodborne_pc) de la 1.9.2 en adelante (el oficial)
 
 ### Instalación con BBLauncher (shadPS4)
 
 1. Dale clic a **Descargar** arriba y extrae el zip.
-2. Arrastra la carpeta **Americas Language Pack v1.2** a tu carpeta de BBLauncher (la que tiene BB_Launcher.exe), no a Mods.
+2. Arrastra la carpeta **Americas Language Pack v1.3** a tu carpeta de BBLauncher (la que tiene BB_Launcher.exe), no a Mods.
 3. Ábrela y dale doble clic a **INSTALL - Americas Language Pack.bat** (deja el .ps1 junto). Espera a que diga **LISTO** (o DONE).
 4. BBLauncher > Mod Manager > Inactive Mods > **Americas Language Pack** > Activate Mod.
 5. En el juego: OPTIONS > Sistema > Idioma > elige tu idioma en Texto y en Voz.
@@ -144,11 +144,11 @@ La GOTY europea ya trae los idiomas de América, pero su menú Idioma solo muest
 ### Instalación con BBPort (Supermedo)
 
 1. Dale clic a **Descargar** arriba y extrae el zip.
-2. Arrastra la carpeta **Americas Language Pack v1.2** a tu carpeta de BBPort (la que tiene Bloodborne.exe), no a mods.
+2. Arrastra la carpeta **Americas Language Pack v1.3** a tu carpeta de BBPort (la que tiene Bloodborne.exe), no a mods.
 3. Ábrela y dale doble clic a **INSTALL - Americas Language Pack.bat**. Encuentra tu juego y pone el mod en la carpeta mods de BBPort. Espera a que diga **LISTO** (o DONE).
 4. BBPort > Gameplay > Text language: **Español** (ahora latino) · Voice language: **Español (América)**.
 
-Cada vez que actualices BBPort: abre el juego una vez, ciérralo y vuelve a correr el instalador.
+Guarda la carpeta del instalador. Cada vez que actualices BBPort: abre el juego una vez, ciérralo y vuelve a correr el instalador. Si no, en el menú pueden salir opciones solo con un número, como (119001).
 
 <details>
 <summary><b>Desinstalar</b></summary>
@@ -172,8 +172,8 @@ Paso a paso en el README.txt, sección 9.
 - Inglés (Estados Unidos) es solo texto: en Voz deja Inglés (Reino Unido), es el mismo doblaje.
 - "Predeterminado" no elige los idiomas nuevos: elígelos tú en Texto y en Voz.
 - También corrige errores en los nombres oficiales de los idiomas ("Pulir" en lugar de "Polaco" y "German" en lugar de "Alemán" en el texto latino, y "Brasil" en inglés).
-- **En BBPort:** el español (América Latina) ocupa el lugar del español de España, solo texto. Desmarca el mod para tener de vuelta el de España. Los textos que BBPort agrega al menú ("Salir al escritorio", "Rebirth") se toman del propio BBPort: si actualizas BBPort o cambias esas opciones, abre el juego una vez y vuelve a correr el instalador.
-- Hecho para el BBPort oficial de Supermedo (de la 1.9.2 a la 1.9.4), el de su GitHub. Otros forks, ports y builds de otros sitios no están soportados.
+- **En BBPort:** el español (América Latina) ocupa el lugar del español de España, solo texto. Desmarca el mod para tener de vuelta el de España. Los textos que BBPort agrega al menú ("Salir al escritorio", "Rebirth", las páginas de PC) se toman del propio BBPort, con sus opciones de PC en español latino: si actualizas BBPort o prendes esas opciones, abre el juego una vez y vuelve a correr el instalador.
+- Hecho para el BBPort oficial de Supermedo (de la 1.9.2 en adelante, probado hasta la 1.9.6), el de su GitHub. Otros forks, ports y builds de otros sitios no están soportados.
 - ¿Usas shadPS4 y BBPort con la misma carpeta del juego? BBPort también carga los mods activos de BBLauncher, así que desactiva el pack en BBLauncher antes de jugar en BBPort.
 
 </details>

@@ -1,5 +1,5 @@
 ﻿==============================================================================
-  AMERICAS LANGUAGE PACK  v1.2
+  AMERICAS LANGUAGE PACK  v1.3
   for Bloodborne on shadPS4 and BBPort (Game of the Year Edition, CUSA03173)
 
   Latin American Spanish, Brazilian Portuguese and US English,
@@ -17,10 +17,10 @@
 ==============================================================================
 
 QUICK START (with BBLauncher)
-  1. Open the zip and drag the "Americas Language Pack v1.2" folder into
+  1. Open the zip and drag the "Americas Language Pack v1.3" folder into
      your BBLauncher folder (the one with BB_Launcher.exe), not into its
      Mods folder.
-  2. Open the "Americas Language Pack v1.2" folder and double-click
+  2. Open the "Americas Language Pack v1.3" folder and double-click
      "INSTALL - Americas Language Pack.bat". It finds your game by itself.
      Wait until it says DONE (or LISTO, if the window is in Spanish).
      (Americas_Language_Pack.ps1 is the installer the .bat starts: leave
@@ -29,27 +29,28 @@ QUICK START (with BBLauncher)
      "Americas Language Pack" > Activate Mod.
   4. In the game: OPTIONS > System > Language > choose your language in
      Text and in Voice. It applies when you leave that menu.
-  5. That's it. You can delete the "Americas Language Pack v1.2" folder:
+  5. That's it. You can delete the "Americas Language Pack v1.3" folder:
      the mod doesn't need it. Keep the zip (it has this README and the
      installer).
 
 QUICK START (with BBPort, the native PC port)
-  1. Open the zip and drag the "Americas Language Pack v1.2" folder into
+  1. Open the zip and drag the "Americas Language Pack v1.3" folder into
      your BBPort folder (the one with Bloodborne.exe), not into its mods
      folder.
-  2. Open the "Americas Language Pack v1.2" folder and double-click
+  2. Open the "Americas Language Pack v1.3" folder and double-click
      "INSTALL - Americas Language Pack.bat". It finds your game and puts
      the mod in BBPort's mods folder (it creates the folder if it's
      missing). Wait until it says DONE.
   3. Open BBPort (Bloodborne.exe) > Gameplay > Text language: Spanish,
      and Voice language: Español (América). (On BBPort 1.9.2 they're
      under Game & effects.)
-  4. Play: "Spanish" is now Latin American Spanish. You can delete the
-     "Americas Language Pack v1.2" folder. Keep the zip.
+  4. Play: "Spanish" is now Latin American Spanish. Keep the
+     "Americas Language Pack v1.3" folder: you'll use it again.
   BBPort already has Brazilian Portuguese and the Latin American voices,
   so there the pack only adds the Latin American Spanish text.
   Each time you update BBPort: start the game once, close it and run the
-  installer again (section 10).
+  installer again (section 10). If you don't, menu entries can show just
+  a number, like (119001).
 
   Did Windows or your antivirus complain? See section 11.
   Something else went wrong? See section 12.
@@ -91,7 +92,9 @@ CONTENTS
   (América)"), but its "Spanish" text is the one from Spain. There the
   pack puts the Latin American Spanish text in the place of Spanish
   (Spain), with the texts BBPort adds to the menu ("Quit to Desktop",
-  "Rebirth" at the Doll), taken from BBPort itself.
+  "Rebirth" at the Doll, the PC Settings pages), taken from BBPort
+  itself. BBPort shows its PC Settings in English; the pack translates
+  them into Latin American Spanish.
 
 2. WHO IT'S FOR
   Players with the European version (Game of the Year Edition, CUSA03173)
@@ -107,7 +110,8 @@ CONTENTS
   - One of these:
       shadPS4 with BBLauncher ..................... section 5
       BBPort, Supermedo's native PC port .......... section 6
-        (github.com/Supermedo/bloodborne_pc, 1.9.2 to 1.9.4)
+        (github.com/Supermedo/bloodborne_pc, 1.9.2 or newer, tested
+        up to 1.9.6)
       shadPS4 alone ............................... section 7
   - The game as a regular folder, not a .zar archive.
   - With shadPS4: free disk space for the voice files (the installer
@@ -127,11 +131,11 @@ CONTENTS
 
 5. INSTALL WITH BBLAUNCHER (STEP BY STEP)
   1. Close the game (BBLauncher's Mod Manager doesn't work while it runs).
-  2. Open the zip and drag the "Americas Language Pack v1.2" folder into
+  2. Open the zip and drag the "Americas Language Pack v1.3" folder into
      your BBLauncher folder, the one with BB_Launcher.exe (or extract the
      zip there), not into its Mods folder. Don't run anything from inside
      the zip.
-  3. Open the "Americas Language Pack v1.2" folder and double-click
+  3. Open the "Americas Language Pack v1.3" folder and double-click
      "INSTALL - Americas Language Pack.bat". A window opens:
      - If Windows asks whether to run it, choose Run (or "More info" >
        "Run anyway"). See section 11.
@@ -156,7 +160,7 @@ CONTENTS
      "English (United Kingdom)", it is the same English dub.
   6. For online play keep the "Unlock Game Region" and
      "Disable HTTP Requests" patches OFF.
-  7. Delete the "Americas Language Pack v1.2" folder if you want: the mod
+  7. Delete the "Americas Language Pack v1.3" folder if you want: the mod
      doesn't need it. Keep the zip in case you need to run it again
      (section 10).
 
@@ -164,11 +168,11 @@ CONTENTS
   1. If you just installed or updated BBPort, start the game once from it
      (up to the title screen): BBPort then writes the texts it adds to
      the menu, and the installer takes them. Close the game.
-  2. Open the zip and drag the "Americas Language Pack v1.2" folder into
+  2. Open the zip and drag the "Americas Language Pack v1.3" folder into
      your BBPort folder, the one with Bloodborne.exe and
      "Play Bloodborne.exe" (or extract the zip there), not into its mods
      folder. Don't run anything from inside the zip.
-  3. Open the "Americas Language Pack v1.2" folder and double-click
+  3. Open the "Americas Language Pack v1.3" folder and double-click
      "INSTALL - Americas Language Pack.bat". A window opens:
      - If Windows asks whether to run it, choose Run (section 11).
      - It reads the game folder and the mods folder set in BBPort. If you
@@ -192,11 +196,11 @@ CONTENTS
   5. Play. BBPort loads the mod every time you start the game.
      Brazilian Portuguese is already in BBPort: choose
      "Português (Brasil)" in Text language and in Voice language.
-  6. Delete the "Americas Language Pack v1.2" folder if you want: the mod
-     doesn't need it. Keep the zip in case you need to run it again
-     (section 10).
+  6. Keep the "Americas Language Pack v1.3" folder: you'll use it again
+     after each BBPort update. (If you delete it, the zip has it too.)
   7. Each time you update BBPort: start the game once, close it and run
-     the installer again (section 10).
+     the installer again (section 10). If you don't, menu entries can
+     show just a number, like (119001).
 
 7. INSTALL WITH SHADPS4 ALONE (NO BBLAUNCHER)
   1. Extract the zip anywhere and double-click
@@ -230,7 +234,10 @@ CONTENTS
   juego" (Latin American). If it says "Cambia los ajustes o sale del
   juego." (Spain), the mod is not loaded (section 12). In the System
   menu, BBPort's entry says "Salir al escritorio"; no entry should show
-  just a number, like (110006).
+  just a number, like (110006) or (119001). BBPort's PC Settings pages
+  show in Latin American Spanish: Gráficos de PC, Efectos de PC and
+  Opciones de PC. If a BBPort update adds options, they can show in
+  English until the pack is updated.
   BBPort's Log page also shows "Mods: Americas Language Pack: 3 files"
   when the game starts.
 
@@ -260,9 +267,10 @@ CONTENTS
 10. RUN IT AGAIN
   You only need the installer again if you reinstall or update the game,
   set up BBLauncher or BBPort from scratch, or get a new version of the
-  pack. On BBPort, also each time you update BBPort, or turn its
-  "Quit to Desktop" or "Rebirth at the Doll" options on or off: start the
-  game once (up to the title screen) and close it before you run it.
+  pack. On BBPort, also each time you update BBPort, or turn on its
+  "Quit to Desktop", "Rebirth at the Doll" or "PC Settings" options:
+  start the game once (up to the title screen) and close it before you
+  run it.
   With BBLauncher:
   1. BBLauncher > Mod Manager > under "Active Mods" select
      "Americas Language Pack" > "Deactivate Mod". (The installer won't run
@@ -294,7 +302,7 @@ CONTENTS
     protection. Add an exception just for the installer folder, restore
     the file from quarantine (or extract the zip again) and run it:
       Bitdefender: Protection > Antivirus > Settings > Manage exceptions
-      > Add an exception > choose the "Americas Language Pack v1.2"
+      > Add an exception > choose the "Americas Language Pack v1.3"
       folder > turn on all the scan options > Save. (Names may vary a
       little depending on your version.)
       Windows Security: Virus & threat protection > Protection history >
@@ -357,10 +365,11 @@ CONTENTS
     folder isn't a mod (for example the installer folder, if you put it
     inside mods). Delete it from there; the mod is the folder called
     "Americas Language Pack".
-  - On BBPort a menu entry shows just a number, like (110006), or
-    "Salir al escritorio" opens the Language menu: BBPort was updated, or
-    its options changed, after you installed. Start the game once, close
-    it and run the installer again (section 10). If it keeps happening,
+  - On BBPort a menu entry shows just a number, like (110006) or
+    (119001), or "Salir al escritorio" opens the Language menu: BBPort
+    was updated, or its options changed, after you installed. Start the
+    game once, close it and run the installer again (section 10). If it
+    keeps happening,
     BBLauncher's mods may be loading too (section 13, "I use shadPS4 and
     BBPort with the same game").
   - The installer says the texts BBPort adds to the menu aren't there
@@ -373,12 +382,13 @@ CONTENTS
 
 13. FAQ
   Can I delete the installer after installing?
-    Yes. When it says DONE, the mod is already in the folders of
-    BBLauncher or BBPort and doesn't need it. Delete the
-    "Americas Language Pack v1.2" folder (or the .bat, .ps1 and README if
-    you put them loose). If your antivirus deleted the installer after
-    you installed, nothing happens to the mod either. Keep the zip in
-    case you need to run it again (section 10).
+    With BBLauncher, yes. When it says DONE, the mod is already in
+    BBLauncher's folders and doesn't need it. Delete the
+    "Americas Language Pack v1.3" folder (or the .bat, .ps1 and README if
+    you put them loose). With BBPort, keep it: you run it again after
+    each BBPort update (section 10). If your antivirus deleted the
+    installer after you installed, nothing happens to the mod. Keep the
+    zip in case you need to run it again.
   Do I need to run it every time I play?
     No, only once. BBLauncher keeps the mod on until you deactivate it,
     and BBPort loads it every time while it's ticked.
@@ -426,9 +436,12 @@ CONTENTS
     keeps its launcher (Bloodborne.exe, its settings and its mods folder)
     should work the same way, but other forks and ports aren't supported.
   Why do I have to run it again when BBPort updates?
-    BBPort adds its own texts to the game's menus, and new versions can
-    change them. The mod's Spanish menu carries a copy of them, so it has
-    to be made again with the new ones.
+    Each time the game starts, BBPort adds its own texts to the game's
+    menus ("Quit to Desktop", "Rebirth", PC Settings), and new versions
+    add more. A mod's file replaces BBPort's whole: BBPort can't mix the
+    two. So the mod's Spanish menu carries a copy of BBPort's texts, and
+    it has to be made again when BBPort adds new ones. Until then, those
+    entries show just a number, like (119001).
   I use shadPS4 and BBPort with the same game. Is that a problem?
     BBPort also loads the files that BBLauncher activates (the
     CUSA03173-mods folder next to the game). With the pack active in
@@ -450,15 +463,17 @@ CONTENTS
 
   With BBPort:
   msg\spaes\          Text, Spanish (Latin America), with the texts
-                      BBPort adds to the menu
+                      BBPort adds to the menu (its PC Settings in
+                      Latin American Spanish)
   menu\spaes\font.gfx Font
 
 15. CREDITS AND LEGAL
   Created by Rammsiris - Game Developer
 
   Thanks to Supermedo for BBPort. The texts BBPort adds to the menu
-  ("Quit to Desktop", "Rebirth") come from BBPort itself, so its menus
-  stay the same.
+  ("Quit to Desktop", "Rebirth", PC Settings) come from BBPort itself, so
+  its menus stay the same; the Latin American Spanish of its PC Settings
+  is this pack's.
 
   Unofficial fan-made mod. It is not affiliated with, endorsed or
   sponsored by Sony Interactive Entertainment, FromSoftware, or the
@@ -478,10 +493,10 @@ CONTENTS
 ==============================================================================
 
 INICIO RÁPIDO (con BBLauncher)
-  1. Abre el zip y arrastra la carpeta "Americas Language Pack v1.2" a tu
+  1. Abre el zip y arrastra la carpeta "Americas Language Pack v1.3" a tu
      carpeta de BBLauncher (la que tiene BB_Launcher.exe), no a su carpeta
      Mods.
-  2. Abre la carpeta "Americas Language Pack v1.2" y dale doble clic a
+  2. Abre la carpeta "Americas Language Pack v1.3" y dale doble clic a
      "INSTALL - Americas Language Pack.bat". El instalador encuentra tu
      juego solo. Espera a que diga LISTO (o DONE, si la ventana sale en
      inglés). (Americas_Language_Pack.ps1 es el instalador que abre el
@@ -490,26 +505,27 @@ INICIO RÁPIDO (con BBLauncher)
      "Americas Language Pack" > Activate Mod.
   4. En el juego: OPTIONS > Sistema > Idioma > elige tu idioma en Texto y
      en Voz. Se aplica al salir de ese menú.
-  5. Listo. Ya puedes borrar la carpeta "Americas Language Pack v1.2": el
+  5. Listo. Ya puedes borrar la carpeta "Americas Language Pack v1.3": el
      mod no la necesita. Guarda el zip (trae este README y el instalador).
 
 INICIO RÁPIDO (con BBPort, el port nativo para PC)
-  1. Abre el zip y arrastra la carpeta "Americas Language Pack v1.2" a tu
+  1. Abre el zip y arrastra la carpeta "Americas Language Pack v1.3" a tu
      carpeta de BBPort (la que tiene Bloodborne.exe), no a su carpeta
      mods.
-  2. Abre la carpeta "Americas Language Pack v1.2" y dale doble clic a
+  2. Abre la carpeta "Americas Language Pack v1.3" y dale doble clic a
      "INSTALL - Americas Language Pack.bat". Encuentra tu juego y pone el
      mod en la carpeta mods de BBPort (si no existe, la crea). Espera a
      que diga LISTO.
   3. Abre BBPort (Bloodborne.exe) > Gameplay > Text language: Español
      (Spanish), y Voice language: Español (América). (En BBPort 1.9.2
      están en Juego y efectos.)
-  4. A jugar: "Español" ahora es español latino. Ya puedes borrar la
-     carpeta "Americas Language Pack v1.2". Guarda el zip.
+  4. A jugar: "Español" ahora es español latino. Guarda la carpeta
+     "Americas Language Pack v1.3": la vas a volver a usar.
   BBPort ya trae portugués de Brasil y las voces latinas, así que ahí el
   pack solo agrega el texto en español latino.
   Cada vez que actualices BBPort: abre el juego una vez, ciérralo y
-  vuelve a correr el instalador (sección 10).
+  vuelve a correr el instalador (sección 10). Si no, en el menú pueden
+  salir opciones solo con un número, como (119001).
 
   ¿Windows o tu antivirus se quejaron? Ve la sección 11.
   ¿Algo más falló? Ve la sección 12.
@@ -549,8 +565,9 @@ CONTENIDO
   portugués de Brasil y las voces latinas ("Español (América)"), pero su
   texto "Español" es el de España. Ahí el pack pone el texto en español
   latino en el lugar del español de España, con los textos que BBPort
-  agrega al menú ("Salir al escritorio", "Rebirth" con la Muñeca),
-  tomados del propio BBPort.
+  agrega al menú ("Salir al escritorio", "Rebirth" con la Muñeca, las
+  páginas de PC), tomados del propio BBPort. BBPort muestra sus opciones
+  de PC en inglés; el pack las traduce al español latino.
 
 2. PARA QUIÉN ES
   Para quien tiene la versión europea (Game of the Year Edition,
@@ -566,7 +583,8 @@ CONTENIDO
   - Uno de estos:
       shadPS4 con BBLauncher ...................... sección 5
       BBPort, el port nativo para PC de Supermedo . sección 6
-        (github.com/Supermedo/bloodborne_pc, de la 1.9.2 a la 1.9.4)
+        (github.com/Supermedo/bloodborne_pc, de la 1.9.2 en adelante,
+        probado hasta la 1.9.6)
       Solo shadPS4 ................................ sección 7
   - El juego como carpeta normal, no en un archivo .zar.
   - Con shadPS4: espacio libre para las voces (el instalador lo revisa).
@@ -588,10 +606,10 @@ CONTENIDO
 5. INSTALAR CON BBLAUNCHER (PASO A PASO)
   1. Cierra el juego (el Mod Manager de BBLauncher no funciona mientras el
      juego está abierto).
-  2. Abre el zip y arrastra la carpeta "Americas Language Pack v1.2" a tu
+  2. Abre el zip y arrastra la carpeta "Americas Language Pack v1.3" a tu
      carpeta de BBLauncher, la que tiene BB_Launcher.exe (o extrae ahí el
      zip), no a su carpeta Mods. No corras nada desde adentro del zip.
-  3. Abre la carpeta "Americas Language Pack v1.2" y dale doble clic a
+  3. Abre la carpeta "Americas Language Pack v1.3" y dale doble clic a
      "INSTALL - Americas Language Pack.bat". Se abre una ventana:
      - Si Windows pregunta si quieres ejecutarlo, elige Ejecutar (o "Más
        información" > "Ejecutar de todas formas"). Ve la sección 11.
@@ -617,7 +635,7 @@ CONTENIDO
      "Inglés (Reino Unido)", es el mismo doblaje.
   6. Para el online deja APAGADOS los parches "Unlock Game Region" y
      "Disable HTTP Requests".
-  7. Si quieres, borra la carpeta "Americas Language Pack v1.2": el mod no
+  7. Si quieres, borra la carpeta "Americas Language Pack v1.3": el mod no
      la necesita. Guarda el zip por si necesitas correrlo otra vez
      (sección 10).
 
@@ -625,11 +643,11 @@ CONTENIDO
   1. Si acabas de instalar o actualizar BBPort, abre el juego una vez
      desde BBPort (hasta la pantalla de título): así BBPort escribe los
      textos que agrega al menú y el instalador los toma. Cierra el juego.
-  2. Abre el zip y arrastra la carpeta "Americas Language Pack v1.2" a tu
+  2. Abre el zip y arrastra la carpeta "Americas Language Pack v1.3" a tu
      carpeta de BBPort, la que tiene Bloodborne.exe y
      "Play Bloodborne.exe" (o extrae ahí el zip), no a su carpeta mods. No
      corras nada desde adentro del zip.
-  3. Abre la carpeta "Americas Language Pack v1.2" y dale doble clic a
+  3. Abre la carpeta "Americas Language Pack v1.3" y dale doble clic a
      "INSTALL - Americas Language Pack.bat". Se abre una ventana:
      - Si Windows pregunta si quieres ejecutarlo, elige Ejecutar
        (sección 11).
@@ -655,11 +673,12 @@ CONTENIDO
   5. A jugar. BBPort carga el mod cada vez que abres el juego.
      El portugués de Brasil ya viene en BBPort: elige "Português (Brasil)"
      en Text language y en Voice language.
-  6. Si quieres, borra la carpeta "Americas Language Pack v1.2": el mod no
-     la necesita. Guarda el zip por si necesitas correrlo otra vez
-     (sección 10).
+  6. Guarda la carpeta "Americas Language Pack v1.3": la vas a volver a
+     usar después de cada actualización de BBPort. (Si la borras, el zip
+     también la trae.)
   7. Cada vez que actualices BBPort: abre el juego una vez, ciérralo y
-     vuelve a correr el instalador (sección 10).
+     vuelve a correr el instalador (sección 10). Si no, en el menú pueden
+     salir opciones solo con un número, como (119001).
 
 7. INSTALAR SOLO CON SHADPS4 (SIN BBLAUNCHER)
   1. Extrae el zip donde quieras y dale doble clic a
@@ -694,7 +713,10 @@ CONTENIDO
   del juego" (latino). Si dice "Cambia los ajustes o sale del juego."
   (España), el mod no se cargó (sección 12). En el menú Sistema, la
   opción de BBPort dice "Salir al escritorio"; ninguna opción debe salir
-  solo con un número, como (110006).
+  solo con un número, como (110006) o (119001). Las páginas de PC de
+  BBPort salen en español latino: Gráficos de PC, Efectos de PC y
+  Opciones de PC. Si una actualización de BBPort agrega opciones, pueden
+  salir en inglés hasta que se actualice el pack.
   La página Registro (Log) de BBPort también muestra
   "Mods: Americas Language Pack: 3 files" al abrir el juego.
 
@@ -724,10 +746,10 @@ CONTENIDO
 10. VOLVER A CORRERLO
   Solo necesitas el instalador otra vez si reinstalas o actualizas el
   juego, armas BBLauncher o BBPort desde cero o sale una versión nueva del
-  pack. En BBPort, también cada vez que actualices BBPort, o si prendes o
-  apagas sus opciones "Quit to Desktop" o "Rebirth at the Doll": antes de
-  correrlo, abre el juego una vez (hasta la pantalla de título) y
-  ciérralo.
+  pack. En BBPort, también cada vez que actualices BBPort, o si prendes
+  sus opciones "Quit to Desktop", "Rebirth at the Doll" o "PC Settings":
+  antes de correrlo, abre el juego una vez (hasta la pantalla de título)
+  y ciérralo.
   Con BBLauncher:
   1. BBLauncher > Mod Manager > en "Active Mods" elige
      "Americas Language Pack" > "Deactivate Mod". (El instalador no corre
@@ -761,7 +783,7 @@ CONTENIDO
     de la cuarentena (o vuelve a extraer el zip) y córrelo:
       Bitdefender: Protección > Antivirus > Configuración > Administrar
       excepciones > Agregar una excepción > elige la carpeta
-      "Americas Language Pack v1.2" > activa todas las opciones de
+      "Americas Language Pack v1.3" > activa todas las opciones de
       análisis > Guardar. (Los nombres pueden variar un poco según tu
       versión.)
       Seguridad de Windows: Protección antivirus y contra amenazas >
@@ -830,9 +852,10 @@ CONTENIDO
     mods). Bórrala de ahí; el mod es la carpeta que se llama
     "Americas Language Pack".
   - En BBPort una opción del menú sale solo con un número, como
-    (110006), o "Salir al escritorio" te abre el menú Idioma: BBPort se
-    actualizó, o cambiaron sus opciones, después de instalar. Abre el
-    juego una vez, ciérralo y vuelve a correr el instalador (sección 10).
+    (110006) o (119001), o "Salir al escritorio" te abre el menú Idioma:
+    BBPort se actualizó, o cambiaron sus opciones, después de instalar.
+    Abre el juego una vez, ciérralo y vuelve a correr el instalador
+    (sección 10).
     Si sigue pasando, puede que también se estén cargando los mods de
     BBLauncher (sección 13, "Uso shadPS4 y BBPort con el mismo juego").
   - El instalador dice que todavía no están los textos que BBPort agrega
@@ -845,12 +868,13 @@ CONTENIDO
 
 13. PREGUNTAS FRECUENTES
   ¿Puedo borrar el instalador después de instalar?
-    Sí. Cuando dice LISTO, el mod ya quedó en las carpetas de BBLauncher o
-    de BBPort y no lo necesita. Borra la carpeta
-    "Americas Language Pack v1.2" (o el .bat, el .ps1 y el README si los
-    pusiste sueltos). Si tu antivirus borró el instalador después de
-    instalar, al mod tampoco le pasa nada. Guarda el zip por si necesitas
-    correrlo otra vez (sección 10).
+    Con BBLauncher, sí. Cuando dice LISTO, el mod ya quedó en las
+    carpetas de BBLauncher y no lo necesita. Borra la carpeta
+    "Americas Language Pack v1.3" (o el .bat, el .ps1 y el README si los
+    pusiste sueltos). Con BBPort, guárdala: lo vuelves a correr después
+    de cada actualización de BBPort (sección 10). Si tu antivirus borró
+    el instalador después de instalar, al mod no le pasa nada. Guarda el
+    zip por si necesitas correrlo otra vez.
   ¿Tengo que correrlo cada vez que juegue?
     No, solo una vez. BBLauncher deja el mod activo hasta que lo
     desactives, y BBPort lo carga cada vez mientras esté marcado.
@@ -900,9 +924,13 @@ CONTENIDO
     su carpeta mods) debería funcionar igual, pero otros forks y ports no
     están soportados.
   ¿Por qué hay que volver a correrlo cuando BBPort se actualiza?
-    BBPort agrega sus propios textos a los menús del juego, y una versión
-    nueva puede cambiarlos. El menú en español del mod lleva una copia de
-    esos textos, así que hay que volver a crearlo con los nuevos.
+    Cada vez que abre el juego, BBPort agrega sus propios textos a los
+    menús ("Salir al escritorio", "Rebirth", las páginas de PC), y las
+    versiones nuevas agregan más. El archivo de un mod reemplaza completo
+    al de BBPort: BBPort no puede mezclar los dos. Por eso el menú en
+    español del mod lleva una copia de los textos de BBPort, y hay que
+    volver a crearlo cuando BBPort agrega nuevos. Mientras, esas opciones
+    salen solo con un número, como (119001).
   Uso shadPS4 y BBPort con el mismo juego. ¿Hay problema?
     BBPort también carga los archivos que activa BBLauncher (la carpeta
     CUSA03173-mods junto al juego). Con el pack activo en BBLauncher, en
@@ -924,15 +952,17 @@ CONTENIDO
 
   Con BBPort:
   msg\spaes\          Texto, español (Latinoamérica), con los textos que
-                      BBPort agrega al menú
+                      BBPort agrega al menú (sus opciones de PC en
+                      español latino)
   menu\spaes\font.gfx Fuente
 
 15. CRÉDITOS Y AVISO LEGAL
   Created by Rammsiris - Game Developer
 
   Gracias a Supermedo por BBPort. Los textos que BBPort agrega al menú
-  ("Salir al escritorio", "Rebirth") salen del propio BBPort, para que
-  sus menús queden igual.
+  ("Salir al escritorio", "Rebirth", las páginas de PC) salen del propio
+  BBPort, para que sus menús queden igual; el español latino de sus
+  opciones de PC es de este pack.
 
   Mod no oficial hecho por fans. No está afiliado a Sony Interactive
   Entertainment, FromSoftware ni a los proyectos shadPS4, BBLauncher y
@@ -948,5 +978,5 @@ CONTENIDO
 
 
 ------------------------------------------------------------------------------
-  Americas Language Pack v1.2 - Created by Rammsiris - Game Developer
+  Americas Language Pack v1.3 - Created by Rammsiris - Game Developer
 ------------------------------------------------------------------------------

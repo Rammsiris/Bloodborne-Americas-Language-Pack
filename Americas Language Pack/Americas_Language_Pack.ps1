@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Americas Language Pack v1.2 for Bloodborne on shadPS4 (+ BBLauncher) or BBPort.
+    Americas Language Pack v1.3 for Bloodborne on shadPS4 (+ BBLauncher) or BBPort.
 
 .DESCRIPTION
     Adds Latin American Spanish, Brazilian Portuguese and US English to the
@@ -22,8 +22,10 @@
     On BBPort (the native Windows port) the language is set in its launcher.
     There the script writes a text-only mod to BBPort's mods folder that puts
     Latin American Spanish text in place of Spanish (Spain), with the texts
-    BBPort adds to the menu (Quit to Desktop, Rebirth at the Doll). BBPort
+    BBPort adds to the menu (Quit to Desktop, Rebirth at the Doll, PC
+    Settings, which it also translates into Latin American Spanish). BBPort
     already has the Latin American Spanish voices and Brazilian Portuguese.
+    Run it again after each BBPort update.
 
 .EXAMPLE
     Double-click "INSTALL - Americas Language Pack.bat" in this folder.
@@ -31,7 +33,7 @@
 
 .NOTES
     Created by Rammsiris - Game Developer
-    Version 1.2
+    Version 1.3
 #>
 param(
     [string]$GameFolder = '',
@@ -41,7 +43,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $script:ModName    = 'Americas Language Pack'
-$script:ModVersion = '1.2'
+$script:ModVersion = '1.3'
 $script:Author     = 'Rammsiris'
 $script:ActiveName = 'Mods-Active (DO NOT DELETE)'
 $script:Building   = $null
@@ -208,8 +210,10 @@ function Get-GameVersion([string]$game) {
 # =============================================================================
 #  BBPort's own menu texts
 #  Some BBPort features add texts to every language's menu (Quit to Desktop,
-#  Rebirth at the Doll), in layers that BBPort writes at each start below the
-#  mods. The Spanish menu of this pack has to carry them too.
+#  Rebirth at the Doll, PC Settings), in layers that BBPort writes at each
+#  start below the mods. The Spanish menu of this pack has to carry them too.
+#  A mod's file replaces BBPort's whole, so this has to run again when a
+#  BBPort update adds texts.
 # =============================================================================
 
 # Whether a BBPort feature that adds menu texts is on, as BBPort decides at
@@ -272,6 +276,19 @@ function Get-PortRebirthText([string]$port) {
     $table = [regex]::Match($code, '(?m)^\s*TALK_FMG\s*=\s*(\d+)')
     if (-not $option.Success -or -not $table.Success) { return $null }
     return [pscustomobject]@{ Fmg = [int]$table.Groups[1].Value; Id = [int]$option.Groups[1].Value }
+}
+
+# The first page title of PC Settings (BBPort 1.9.5) in text table 200, read
+# from this BBPort's scripts\pc_menu.py, or 0.
+function Get-PortPcTitle([string]$port) {
+    try {
+        $code = [IO.File]::ReadAllText([IO.Path]::Combine($port, 'scripts', 'pc_menu.py'))
+    } catch {
+        return 0
+    }
+    $titles = [regex]::Match($code, '(?m)^\s*TITLES\s*=\s*\[\s*(\d+)')
+    if (-not $titles.Success) { return 0 }
+    return [int]$titles.Groups[1].Value
 }
 
 # The menu text archives of a language that BBPort wrote with the texts its
@@ -631,10 +648,12 @@ function Get-FmgText($fmg, [int]$id) {
 }
 
 # Whether a menu text archive BBPort wrote fits this BBPort and its settings
-# now: written after BBPort's scripts were last updated, and with Quit to
-# Desktop's and Rebirth's texts exactly when those features are on. If not,
-# it is from another version of BBPort or from before its options changed.
-function Test-PortTextLayer([string]$file, [string]$port, [bool]$quitOn, $quitTexts, [bool]$rebirthOn, $rebirthText) {
+# now: written after BBPort's scripts were last updated, and with the texts of
+# every feature that is on (Quit to Desktop, Rebirth, PC Settings). Texts of a
+# feature that is off do no harm (BBPort 1.9.5 always writes Quit to Desktop's
+# with PC Settings'). If not, it is from another version of BBPort or from
+# before its options changed.
+function Test-PortTextLayer([string]$file, [string]$port, [bool]$quitOn, $quitTexts, [bool]$rebirthOn, $rebirthText, [bool]$pcOn, [int]$pcTitle) {
     $scripts = [IO.Path]::Combine($port, 'scripts')
     if ([IO.Directory]::Exists($scripts)) {
         $written = [IO.File]::GetLastWriteTimeUtc($file)
@@ -645,19 +664,165 @@ function Test-PortTextLayer([string]$file, [string]$port, [bool]$quitOn, $quitTe
     $bnd = Read-Bnd4 (Read-Dcx $file).Raw
     $tables = @{}
     foreach ($f in $bnd.Files) { if (-not $tables.ContainsKey([int]$f.Id)) { $tables[[int]$f.Id] = $f } }
-    if (@($quitTexts).Count -ge 2 -and $tables.ContainsKey(200)) {
+    $menu = $null
+    if ($tables.ContainsKey(200)) { $menu = Read-Fmg $tables[200].Data }
+    if ($quitOn -and @($quitTexts).Count -ge 2 -and $menu) {
         # Quit to Desktop's entries (title menu and System menu) have the same name
-        $menu = Read-Fmg $tables[200].Data
         $titleName = Get-FmgText $menu $quitTexts[0].Id
-        $hasQuit = [bool]$titleName -and ($titleName -ceq (Get-FmgText $menu $quitTexts[1].Id))
-        if ($hasQuit -ne $quitOn) { return $false }
+        if (-not ([bool]$titleName -and ($titleName -ceq (Get-FmgText $menu $quitTexts[1].Id)))) { return $false }
     }
-    if ($rebirthText -and $tables.ContainsKey([int]$rebirthText.Fmg)) {
+    if ($rebirthOn -and $rebirthText -and $tables.ContainsKey([int]$rebirthText.Fmg)) {
         $talk = Read-Fmg $tables[[int]$rebirthText.Fmg].Data
-        $hasRebirth = [bool](Get-FmgText $talk $rebirthText.Id)
-        if ($hasRebirth -ne $rebirthOn) { return $false }
+        if (-not (Get-FmgText $talk $rebirthText.Id)) { return $false }
+    }
+    if ($pcOn -and $pcTitle -gt 0 -and $menu) {
+        # PC Settings' pages (their titles are the System menu's new lines)
+        if (-not (Get-FmgText $menu $pcTitle)) { return $false }
     }
     return $true
+}
+
+# BBPort's PC Settings texts (BBPort 1.9.5: the same English in every language)
+# in Latin American Spanish, by their English text, so they're found whatever
+# ids a BBPort version gives them. In the game's own Latin American style: its
+# "Sí" / "No", "HUD", "configuración"; "cuadros" (frames) and "mouse".
+# Each about as wide as BBPort's English, so it fits the menu: names like the
+# game's own "Autocambiar objetivo", help lines up to the game's longest.
+$script:PortTranslations = @(
+    # The System menu's lines and the pages' titles, and their help lines
+    @('PC Graphics', 'Gráficos de PC'),
+    @('PC Effects', 'Efectos de PC'),
+    @('PC Options', 'Opciones de PC'),
+    @('Upscaling, frame generation, resolution and frame rate.', 'Escalado, generación de cuadros, resolución y FPS.'),
+    @('Model detail, shadows, reflections and post-processing effects.', 'Detalle de modelos, sombras, reflejos y posprocesamiento.'),
+    @('Camera, HUD, button prompts and other PC options.', 'Cámara, HUD, íconos de botones y otras opciones de PC.'),
+    # The pages' lines and their help lines
+    @('Upscaler', 'Escalado'),
+    @('Smooths edges and rebuilds detail at the output resolution.', 'Suaviza bordes y reconstruye el detalle en la resolución de salida.'),
+    @('Upscaler Quality', 'Calidad del escalado'),
+    @('Scene resolution: Native is sharpest, Performance is fastest.', 'Resolución interna: Nativa se ve mejor; Rendimiento da más FPS.'),
+    @('Sharpness', 'Nitidez'),
+    @('Sharpens the upscaled image.', 'Aumenta la nitidez de la imagen escalada.'),
+    @('Frame Generation', 'Generación de cuadros'),
+    @('Adds generated frames between the game''s frames.', 'Agrega cuadros generados entre los cuadros del juego.'),
+    @('Generated Frames', 'Cuadros generados'),
+    @('Frames shown per game frame (DLSS on RTX 50 up to 4x).', 'Cuadros por cada cuadro del juego (DLSS en RTX 50: hasta 4x).'),
+    @('Output Resolution', 'Resolución de salida'),
+    @('Final image size. Ultrawide sizes apply after restart.', 'Tamaño final de la imagen. Las ultrawide se aplican al reiniciar.'),
+    @('Frame Rate', 'Frecuencia de cuadros'),
+    @('The game''s frame rate. Applies after restart.', 'Frecuencia de cuadros del juego. Se aplica al reiniciar.'),
+    @('Frame Cap', 'Límite de cuadros'),
+    @('Limit of the unlocked frame rate. Applies after restart.', 'Límite de FPS cuando están desbloqueados. Se aplica al reiniciar.'),
+    @('Model Detail', 'Detalle de modelos'),
+    @('Detail of distant models. Applies after restart.', 'Detalle de los modelos lejanos. Se aplica al reiniciar.'),
+    @('Ambient Occlusion', 'Oclusión ambiental'),
+    @('Contact shadows in corners. Applies after restart.', 'Sombras de contacto en las esquinas. Se aplica al reiniciar.'),
+    @('Dynamic Shadows', 'Sombras dinámicas'),
+    @('Shadows of moving lights. Applies after restart.', 'Sombras de las luces en movimiento. Se aplica al reiniciar.'),
+    @('Reflections', 'Reflejos'),
+    @('Screen-space reflections on wet ground. Applies after restart.', 'Reflejos sobre el piso mojado (SSR). Se aplica al reiniciar.'),
+    @('Anti-Aliasing', 'Antialiasing'),
+    @('The game''s own edge smoothing. Applies after restart.', 'El suavizado de bordes del propio juego. Se aplica al reiniciar.'),
+    @('Motion Blur', 'Desenfoque al moverse'),
+    @('Blurs fast movement. Applies after restart.', 'Desenfoca el movimiento rápido. Se aplica al reiniciar.'),
+    @('Depth of Field', 'Profundidad de campo'),
+    @('Blurs what is out of focus. Applies after restart.', 'Desenfoca lo que está fuera de foco. Se aplica al reiniciar.'),
+    @('Chromatic Aberration', 'Aberración cromática'),
+    @('Colour fringes at the screen edges. Applies after restart.', 'Franjas de color en los bordes de la pantalla. Se aplica al reiniciar.'),
+    @('Field of View', 'Campo de visión'),
+    @('Camera field of view in degrees. Applies after restart.', 'Campo de visión de la cámara, en grados. Se aplica al reiniciar.'),
+    @('Camera Distance', 'Distancia de cámara'),
+    @('Places the camera further back. Applies after restart.', 'Aleja más la cámara. Se aplica al reiniciar.'),
+    @('Auto Camera Rotation', 'Autorrotar cámara'),
+    @('Camera turns by itself while moving. Applies after restart.', 'La cámara gira sola mientras te mueves. Se aplica al reiniciar.'),
+    @('HUD Position', 'Posición del HUD'),
+    @('Ultrawide: moves the HUD toward the edges. Applies after restart.', 'Ultrawide: mueve el HUD hacia los bordes. Se aplica al reiniciar.'),
+    @('FPS Counter', 'Contador de FPS'),
+    @('Shows the frame rate in a corner of the screen.', 'Muestra los FPS en una esquina de la pantalla.'),
+    @('Button Prompts', 'Íconos de botones'),
+    @('Which buttons the game shows.', 'Qué botones muestra el juego.'),
+    @('Mute in Background', 'Silenciar al minimizar'),
+    @('Silences the game while another window is active.', 'Silencia el juego mientras otra ventana está activa.'),
+    @('Skip Intro', 'Omitir introducción'),
+    @('Skips the logos and opening movie. Applies after restart.', 'Omite los logos y el video de inicio. Se aplica al reiniciar.'),
+    @('Restart Game', 'Reiniciar juego'),
+    @('Restarts the game now to apply the changes marked for restart.', 'Reinicia el juego ahora para aplicar los cambios que lo requieren.'),
+    @('Restarts the game to apply the changes marked for restart.', 'Reinicia el juego para aplicar los cambios que lo requieren.'),
+    @("Restart the game now`nto apply the changes?", "¿Reiniciar el juego ahora`npara aplicar los cambios?"),
+    # The lines' choices (names like FSR 3.1, DLSS, 2x or 60 stay as they are)
+    @('Off', 'No'),
+    @('Native', 'Nativa'),
+    @('Quality', 'Calidad'),
+    @('Balanced', 'Balanceado'),
+    @('Performance', 'Rendimiento'),
+    @('Ultra Performance', 'Ultra rendimiento'),
+    @('Unlocked', 'Desbloqueada'),
+    @('Auto (display, max 120)', 'Auto (pantalla, máx. 120)'),
+    @('No limit', 'Sin límite'),
+    @('43 (default)', '43 (predeterminado)'),
+    @('Highest', 'Máximo'),
+    @('High', 'Alto'),
+    @('Default', 'Predeterminado'),
+    @('Low', 'Bajo'),
+    @('Lowest', 'Mínimo'),
+    @('100% (edges)', '100% (bordes)'),
+    @('Keyboard & Mouse', 'Teclado y mouse'),
+    @('Restart Now', 'Reiniciar ahora')
+)
+
+# Choices that BBPort 1.9.5 and 1.9.6 show without writing their texts, so the
+# game shows their ids: the Upscaler's FSR 4.1.2 and Frame Generation's AMD ML
+# 4.0.2. Added when the choice before them is there and they aren't.
+$script:PortMissingTexts = @(
+    [pscustomobject]@{ Fmg = 200; Id = 119106; After = 119105; Text = 'FSR 4.1.2' },
+    [pscustomobject]@{ Fmg = 200; Id = 119144; After = 119143; Text = 'AMD ML 4.0.2' }
+)
+
+# The text tables 200, 201 and 204 of a menu.msgbnd.dcx, read with Read-Fmg.
+function Get-MenuTables([string]$file) {
+    $bnd = Read-Bnd4 (Read-Dcx $file).Raw
+    $tables = @{}
+    foreach ($f in $bnd.Files) {
+        $id = [int]$f.Id
+        if (@(200, 201, 204) -contains $id -and -not $tables.ContainsKey($id)) { $tables[$id] = Read-Fmg $f.Data }
+    }
+    return $tables
+}
+
+# The texts BBPort wrote in its menu archive $layer (entries that the game's
+# own archive $game doesn't have, or has with another text) that this pack has
+# in Latin American Spanish, and the choices BBPort shows without a text:
+# (Fmg, Id, Text) entries for Update-MenuLabels.
+function Get-PortSpanishTexts([string]$layer, [string]$game) {
+    $translations = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
+    foreach ($pair in $script:PortTranslations) { $translations[$pair[0]] = $pair[1] }
+    $layerTables = Get-MenuTables $layer
+    $gameTables = @{}
+    if ($game) { $gameTables = Get-MenuTables $game }
+    $result = New-Object System.Collections.ArrayList
+    foreach ($fmgId in @(200, 201, 204)) {
+        if (-not $layerTables.ContainsKey($fmgId)) { continue }
+        $fmg = $layerTables[$fmgId]
+        $original = $null
+        if ($gameTables.ContainsKey($fmgId)) { $original = $gameTables[$fmgId] }
+        for ($k = 0; $k -lt $fmg.Ids.Count; $k++) {
+            $text = $fmg.Strings[$k]
+            if ($null -eq $text -or -not $translations.ContainsKey([string]$text)) { continue }
+            # Only what BBPort added or changed, never the game's own texts
+            if ($original -and ((Get-FmgText $original ([int]$fmg.Ids[$k])) -ceq $text)) { continue }
+            [void]$result.Add([pscustomobject]@{ Fmg = $fmgId; Id = [int]$fmg.Ids[$k]; Text = $translations[[string]$text] })
+        }
+    }
+    if ($layerTables.ContainsKey(200)) {
+        $names = $layerTables[200]
+        foreach ($missing in $script:PortMissingTexts) {
+            if ($names.Ids.IndexOf([int]$missing.After) -ge 0 -and $names.Ids.IndexOf([int]$missing.Id) -lt 0) {
+                [void]$result.Add([pscustomobject]@{ Fmg = $missing.Fmg; Id = $missing.Id; Text = $missing.Text })
+            }
+        }
+    }
+    # One by one through the pipeline: the caller collects them with @()
+    return $result.ToArray()
 }
 
 # Copies menu.msgbnd.dcx from $source to $target, renaming language entries in
@@ -896,18 +1061,21 @@ function Invoke-Main {
     $portLayer = ''
     $portTexts = $false
     $portNote = $false
+    $portSpanish = $false
     if ($port) {
         # BBPort: the Latin American menu with the texts BBPort's features add to
         # it. BBPort's own copy (written when the game last started) if it fits
         # this BBPort and its settings; else the game's, with Quit to Desktop's.
         $quitOn = Test-PortFeature $port $base 'quit_menu.py' 'quit_to_desktop'
         $rebirthOn = Test-PortFeature $port $base 'rebirth.py' 'rebirth'
+        $pcOn = Test-PortFeature $port $base 'pc_menu.py' 'pc_menu'
         $quitTexts = @(Get-PortQuitTexts $port)
         $rebirthText = Get-PortRebirthText $port
+        $pcTitle = Get-PortPcTitle $port
         $layers = @()
         try { $layers = @(Find-PortTextLayers (Get-PortDataFolder $port) $script:PortPack.Text) } catch { $layers = @() }
         foreach ($layer in $layers) {
-            try { $fits = Test-PortTextLayer $layer $port $quitOn $quitTexts $rebirthOn $rebirthText } catch { $fits = $false }
+            try { $fits = Test-PortTextLayer $layer $port $quitOn $quitTexts $rebirthOn $rebirthText $pcOn $pcTitle } catch { $fits = $false }
             if ($fits) {
                 $portLayer = $layer
                 break
@@ -915,11 +1083,18 @@ function Invoke-Main {
         }
         $texts = @()
         if ($portLayer) {
-            $portTexts = $quitOn -or $rebirthOn
+            $portTexts = $quitOn -or $rebirthOn -or $pcOn
+            # BBPort's PC Settings, in Latin American Spanish
+            try {
+                $texts = @(Get-PortSpanishTexts $portLayer (Find-GameFile @('dvdroot_ps4', 'msg', $script:PortPack.Text, 'menu.msgbnd.dcx')))
+            } catch {
+                $texts = @()
+            }
+            $portSpanish = $texts.Count -gt 0
         } else {
             if ($quitOn) { $texts = $quitTexts }
             $portTexts = $texts.Count -gt 0
-            $portNote = $rebirthOn -or ($quitOn -and $texts.Count -eq 0)
+            $portNote = $rebirthOn -or $pcOn -or ($quitOn -and $texts.Count -eq 0)
         }
         foreach ($entry in $included) {
             $menuSource = $portLayer
@@ -1011,6 +1186,7 @@ function Invoke-Main {
         }
     }
     if ($portTexts) { Say (T '  Con los textos que BBPort agrega al menú (como "Salir al escritorio").' '  With the texts BBPort adds to the menu (like "Quit to Desktop").') }
+    if ($portSpanish) { Say (T '  Con las opciones de PC de BBPort en español latino.' '  With BBPort''s PC Settings in Latin American Spanish.') }
     if ($update) { Say ((T '  Usé primero los archivos de tu update ({0}).' '  Files from your update folder were used first ({0}).') -f [IO.Path]::GetFileName($update)) }
 
     if ($launcher) {
@@ -1073,8 +1249,8 @@ function Invoke-Main {
                 '  3. In Mods & patches, check that "{0}" is ticked (if the launcher was already open, click Refresh).') -f $script:ModName)
         Say (T '     Para volver al español de España, desmárcalo. El portugués de Brasil ya viene en BBPort: elígelo en Text language y Voice language.' `
                '     To go back to Spanish (Spain), untick it. BBPort already has Brazilian Portuguese: choose it in Text language and Voice language.')
-        Say (T '  4. Cada vez que actualices BBPort: abre el juego una vez, ciérralo y vuelve a correr este instalador.' `
-               '  4. Each time you update BBPort: start the game once, close it and run this installer again.')
+        Say (T '  4. Cada vez que actualices BBPort: abre el juego una vez, ciérralo y vuelve a correr este instalador. Si no, en el menú pueden salir números como (119001).' `
+               '  4. Each time you update BBPort: start the game once, close it and run this installer again. If not, numbers like (119001) can show in the menu.')
         if ($portNote) {
             Say ''
             Say (T 'OJO: todavía no están los textos que BBPort agrega al menú para esta versión o con tus opciones de ahora. Abre el juego una vez desde BBPort (hasta la pantalla de título), ciérralo y vuelve a correr este instalador: así el menú del mod los incluye.' `
@@ -1099,16 +1275,21 @@ function Invoke-Main {
     }
     Say ''
     if ($launcher -or $port) {
-        if ($launcher) { $where = 'BBLauncher' } else { $where = 'BBPort' }
-        # The installer's own folder can go; if its files sit loose among other files, only they can
-        $own = @('INSTALL - Americas Language Pack.bat', 'Americas_Language_Pack.ps1', 'README.txt')
-        $notOurs = @([IO.Directory]::GetFileSystemEntries($here) | Where-Object { $own -notcontains [IO.Path]::GetFileName($_) })
-        if ($notOurs.Count -eq 0) {
-            Say ((T 'Ya puedes borrar la carpeta del instalador ("{0}"): el mod ya quedó en {1} y no la necesita.' `
-                    'You can delete the installer folder now ("{0}"): the mod is already in {1} and does not need it.') -f [IO.Path]::GetFileName($here), $where) 'Green'
+        if ($port) {
+            # BBPort: the installer is needed again after each BBPort update
+            Say ((T 'Guarda la carpeta del instalador ("{0}"): después de cada actualización de BBPort la vas a volver a usar.' `
+                    'Keep the installer folder ("{0}"): you will use it again after each BBPort update.') -f [IO.Path]::GetFileName($here)) 'Green'
         } else {
-            Say (T 'Ya puedes borrar los archivos del instalador (INSTALL - Americas Language Pack.bat, Americas_Language_Pack.ps1 y README.txt): el mod no los necesita.' `
-                   'You can delete the installer files now (INSTALL - Americas Language Pack.bat, Americas_Language_Pack.ps1 and README.txt): the mod does not need them.') 'Green'
+            # The installer's own folder can go; if its files sit loose among other files, only they can
+            $own = @('INSTALL - Americas Language Pack.bat', 'Americas_Language_Pack.ps1', 'README.txt')
+            $notOurs = @([IO.Directory]::GetFileSystemEntries($here) | Where-Object { $own -notcontains [IO.Path]::GetFileName($_) })
+            if ($notOurs.Count -eq 0) {
+                Say ((T 'Ya puedes borrar la carpeta del instalador ("{0}"): el mod ya quedó en BBLauncher y no la necesita.' `
+                        'You can delete the installer folder now ("{0}"): the mod is already in BBLauncher and does not need it.') -f [IO.Path]::GetFileName($here)) 'Green'
+            } else {
+                Say (T 'Ya puedes borrar los archivos del instalador (INSTALL - Americas Language Pack.bat, Americas_Language_Pack.ps1 y README.txt): el mod no los necesita.' `
+                       'You can delete the installer files now (INSTALL - Americas Language Pack.bat, Americas_Language_Pack.ps1 and README.txt): the mod does not need them.') 'Green'
+            }
         }
         if ($launcher) {
             $modsPrefix = [IO.Path]::Combine($launcher, 'Mods') + [IO.Path]::DirectorySeparatorChar
@@ -1119,8 +1300,8 @@ function Invoke-Main {
         } else {
             $modsPrefix = $portMods.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
             if ($here.StartsWith($modsPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-                Say (T 'OJO: este instalador está dentro de la carpeta mods de BBPort. Bórralo de ahí para que no salga en la lista de mods de BBPort.' `
-                       'NOTE: this installer is inside BBPort''s mods folder. Delete it from there so it does not show up in BBPort''s mod list.') 'Yellow'
+                Say (T 'OJO: este instalador está dentro de la carpeta mods de BBPort. Muévelo a la carpeta de BBPort (donde está Bloodborne.exe) para que no salga en la lista de mods.' `
+                       'NOTE: this installer is inside BBPort''s mods folder. Move it to the BBPort folder (where Bloodborne.exe is) so it does not show up in the mod list.') 'Yellow'
             }
         }
     } else {
