@@ -17,10 +17,32 @@
   <a href="#english">English</a> &nbsp;·&nbsp; <a href="#español">Español</a> &nbsp;·&nbsp; <a href="../../releases">All versions / Todas las versiones</a> &nbsp;·&nbsp; <a href="https://www.nexusmods.com/bloodborne/mods/578">Nexus Mods</a>
 </p>
 
-> [!TIP]
-> **New in v1.3:** ready for **BBPort 1.9.5 and 1.9.6** by Supermedo, with its new PC Settings in Latin American Spanish. After each BBPort update, start the game once and run the installer again.
+<a name="bbport-update"></a>
+<h2 align="center">🔄 Updated BBPort? Run the installer again<br>¿Actualizaste BBPort? Vuelve a correr el instalador</h2>
+
+> [!IMPORTANT]
+> **After every BBPort update** (or if the menu shows numbers like **(119001)**):
+> 1. Start the game once from BBPort, up to the title screen, and close it.
+> 2. Double-click **INSTALL - Americas Language Pack.bat** again, in the folder you kept. Same version, nothing new to download.
 >
-> **Nuevo en la v1.3:** listo para el **BBPort 1.9.5 y 1.9.6** de Supermedo, con sus nuevas opciones de PC en español latino. Después de cada actualización de BBPort, abre el juego una vez y vuelve a correr el instalador.
+> That's it, about a minute. **Nothing is broken:** until you do it, the options BBPort adds to the menu can show a number or the wrong text. Deleted the folder? [Download the pack again](../../releases/latest/download/Americas-Language-Pack.zip). On BBLauncher (shadPS4) there's nothing to do.
+>
+> **Works with BBPort 1.9.2 and newer, future updates included** (latest checked: 1.9.7). Options a BBPort update adds show in English until the next pack version.
+>
+> &nbsp;
+>
+> **Después de cada actualización de BBPort** (o si en el menú salen números como **(119001)**):
+> 1. Abre el juego una vez desde BBPort, hasta la pantalla de título, y ciérralo.
+> 2. Dale doble clic otra vez a **INSTALL - Americas Language Pack.bat**, en la carpeta que guardaste. La misma versión, no hay que bajar nada.
+>
+> Es todo, como un minuto. **No se rompe nada:** mientras no lo hagas, las opciones que BBPort agrega al menú pueden salir con un número o con el texto equivocado. ¿Borraste la carpeta? [Descarga el pack otra vez](../../releases/latest/download/Americas-Language-Pack.zip). En BBLauncher (shadPS4) no hay que hacer nada.
+>
+> **Funciona con BBPort 1.9.2 y más nuevos, también con las próximas actualizaciones** (última revisada: 1.9.7). Las opciones que agregue una actualización de BBPort salen en inglés hasta la siguiente versión del pack.
+
+> [!TIP]
+> **New in v1.3:** BBPort's PC Settings pages in Latin American Spanish, and names for the two choices BBPort shows as numbers.
+>
+> **Nuevo en la v1.3:** las opciones de PC de BBPort en español latino, y los nombres de las dos opciones que BBPort muestra como número.
 
 <p align="center">
   <img src="media/showcase.jpg" alt="The game's Language menu set to Latin American Spanish, Brazilian Portuguese and US English, and a message from the online server in Latin American Spanish" width="100%">
@@ -75,7 +97,7 @@ The European GOTY already has the languages of the Americas, but its Language me
 3. Open it and double-click **INSTALL - Americas Language Pack.bat**. It finds your game and puts the mod in BBPort's mods folder. Wait until it says **DONE** (or LISTO).
 4. BBPort > Gameplay > Text language: **Spanish** (now Latin American) · Voice language: **Español (América)**.
 
-Keep the installer folder. Each time you update BBPort: start the game once, close it and run the installer again. If you don't, menu entries can show just a number, like (119001).
+**Keep the installer folder:** after every BBPort update you run it again ([how](#bbport-update)).
 
 <details>
 <summary><b>Uninstall</b></summary>
@@ -100,7 +122,7 @@ Step by step in README.txt, section 9.
 - "Default" doesn't pick the new languages: choose them yourself in Text and Voice.
 - It also fixes small mistakes in the official language names ("Pulir" instead of "Polaco" and "German" instead of "Alemán" in Latin American Spanish, and "Brasil" in English).
 - **On BBPort:** Spanish (Latin America) takes the place of Spanish (Spain), text only. Untick the mod to get Spain's Spanish back. The texts BBPort adds to the menu ("Quit to Desktop", "Rebirth", PC Settings) are taken from BBPort itself, with its PC Settings in Latin American Spanish: after updating BBPort or turning on those options, start the game once and run the installer again.
-- Made for Supermedo's official BBPort (1.9.2 or newer, tested up to 1.9.6), the one on his GitHub. Other forks, ports and builds from other sites aren't supported.
+- Made for Supermedo's official BBPort, the one on his GitHub: 1.9.2 or newer, future updates included (latest checked: 1.9.7). After a BBPort update, run the installer again ([how](#bbport-update)); options a BBPort update adds show in English until the next pack version. Other forks, ports and builds from other sites aren't supported.
 - Using shadPS4 and BBPort with the same game folder? BBPort also loads BBLauncher's active mods, so deactivate the pack in BBLauncher before playing on BBPort.
 
 </details>
@@ -148,7 +170,7 @@ La GOTY europea ya trae los idiomas de América, pero su menú Idioma solo muest
 3. Ábrela y dale doble clic a **INSTALL - Americas Language Pack.bat**. Encuentra tu juego y pone el mod en la carpeta mods de BBPort. Espera a que diga **LISTO** (o DONE).
 4. BBPort > Gameplay > Text language: **Español** (ahora latino) · Voice language: **Español (América)**.
 
-Guarda la carpeta del instalador. Cada vez que actualices BBPort: abre el juego una vez, ciérralo y vuelve a correr el instalador. Si no, en el menú pueden salir opciones solo con un número, como (119001).
+**Guarda la carpeta del instalador:** después de cada actualización de BBPort lo vuelves a correr ([cómo](#bbport-update)).
 
 <details>
 <summary><b>Desinstalar</b></summary>
@@ -173,7 +195,7 @@ Paso a paso en el README.txt, sección 9.
 - "Predeterminado" no elige los idiomas nuevos: elígelos tú en Texto y en Voz.
 - También corrige errores en los nombres oficiales de los idiomas ("Pulir" en lugar de "Polaco" y "German" en lugar de "Alemán" en el texto latino, y "Brasil" en inglés).
 - **En BBPort:** el español (América Latina) ocupa el lugar del español de España, solo texto. Desmarca el mod para tener de vuelta el de España. Los textos que BBPort agrega al menú ("Salir al escritorio", "Rebirth", las páginas de PC) se toman del propio BBPort, con sus opciones de PC en español latino: si actualizas BBPort o prendes esas opciones, abre el juego una vez y vuelve a correr el instalador.
-- Hecho para el BBPort oficial de Supermedo (de la 1.9.2 en adelante, probado hasta la 1.9.6), el de su GitHub. Otros forks, ports y builds de otros sitios no están soportados.
+- Hecho para el BBPort oficial de Supermedo, el de su GitHub: de la 1.9.2 en adelante, también las próximas actualizaciones (última revisada: 1.9.7). Después de actualizar BBPort, vuelve a correr el instalador ([cómo](#bbport-update)); las opciones que agregue una actualización de BBPort salen en inglés hasta la siguiente versión del pack. Otros forks, ports y builds de otros sitios no están soportados.
 - ¿Usas shadPS4 y BBPort con la misma carpeta del juego? BBPort también carga los mods activos de BBLauncher, así que desactiva el pack en BBLauncher antes de jugar en BBPort.
 
 </details>
